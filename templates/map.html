@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Interactive Map - AirGuard AI{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 mb-8">
+        <h1 class="text-4xl font-black mb-4 flex items-center"><i class="fas fa-map-marked-alt mr-4 text-green-400"></i>Hyperlocal Air Quality Map</h1>
+        <p class="text-xl text-gray-300 mb-6">Real-time pollution heatmap & hotspots detection</p>
+        <div class="flex gap-4 mb-6">
+            <input type="text" id="mapsApiKey" placeholder="Enter Google Maps API Key" class="flex-1 bg-white/10 border border-white/20 rounded-xl px-6 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-400">
+            <button onclick="initMap()" class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-8 py-3 rounded-xl font-semibold transition-all">Load Map</button>
+        </div>
+    </div>
+
+    <div id="map" class="h-[600px] rounded-3xl border border-white/20 shadow-2xl"></div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="md:col-span-2 bg-white/5 p-6 rounded-2xl border border-white/10">
+            <h3 class="text-2xl font-bold mb-4">Pollution Hotspots</h3>
+            <ul id="hotspots" class="space-y-2">
+                <li class="flex justify-between p-3 bg-white/5 rounded-xl"><span>Industrial Area</span><span class="font-bold text-red-400">AQI 180</span></li>
+            </ul>
+        </div>
+        <div class="bg-gradient-to-br from-orange-500/20 to-red-500/20 backdrop-blur-md p-6 rounded-2xl border border-orange-400/30">
+            <h3 class="text-2xl font-bold mb-4 text-orange-300">Legend</h3>
+            <div class="space-y-2 text-sm">
+                <div class="flex items-center"><div class="w-4 h-4 bg-green-400 rounded mr-3"></div>Good</div>
+                <div class="flex items-center"><div class="w-4 h-4 bg-yellow-400 rounded mr-3"></div>Moderate</div>
+                <div class="flex items-center"><div class="w-4 h-4 bg-orange-400 rounded mr-3"></div>Unhealthy</div>
+                <div class="flex items-center"><div class="w-4 h-4 bg-red-400 rounded mr-3"></div>Hazardous</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY&callback=initMap" async defer></script>
+<script src="{{ url_for('static', path='/js/maps.js') }}"></script>
+{% endblock %}
+

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts - AirGuard AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-gradient-to-br from-red-900/30 to-orange-900/30 backdrop-blur-md p-12 rounded-3xl border border-red-500/30 mb-12">
+        <div class="flex items-center justify-center mb-8">
+            <div class="w-24 h-24 bg-red-500/20 rounded-3xl flex items-center justify-center mr-6">
+                <i class="fas fa-exclamation-triangle text-4xl text-red-400"></i>
+            </div>
+            <div>
+                <h1 class="text-5xl font-black text-red-300">3 Active Alerts</h1>
+                <p class="text-xl text-red-200 mt-2">Immediate action required</p>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <button class="bg-red-500/20 border-2 border-red-400/50 hover:border-red-300 px-6 py-3 rounded-2xl font-semibold hover:bg-red-500/30 transition-all text-red-100">Enable Push Notifications</button>
+            <button class="bg-blue-500/20 border-2 border-blue-400/50 hover:border-blue-300 px-6 py-3 rounded-2xl font-semibold hover:bg-blue-500/30 transition-all text-blue-100">Share Location</button>
+        </div>
+    </div>
+
+    <!-- Critical Alerts -->
+    <div class="space-y-4 mb-12">
+        <div class="bg-gradient-to-r from-red-500 to-orange-500 p-6 rounded-3xl shadow-2xl border-l-8 border-red-400 animate-pulse">
+            <div class="flex items-start">
+                <div class="w-16 h-16 bg-red-400 rounded-2xl flex items-center justify-center flex-shrink-0 mr-6">
+                    <i class="fas fa-lungs text-2xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center mb-2">
+                        <span class="px-3 py-1 bg-red-400 text-white text-xs font-bold rounded-full mr-3">CRITICAL</span>
+                        <span class="text-sm text-red-200">AQI 185 • 2 min ago</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Hazardous Air Quality</h3>
+                    <p class="text-lg text-red-100 mb-4">Everyone should avoid all physical activity outdoors. Remain indoors.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-red-400/20 text-red-100 px-4 py-2 rounded-xl text-sm border border-red-400/30">Wear N95 Mask</span>
+                        <span class="bg-red-400/20 text-red-100 px-4 py-2 rounded-xl text-sm border border-red-400/30">Stay Indoors</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-orange-500 to-yellow-500 p-6 rounded-3xl shadow-xl border-l-8 border-orange-400">
+            <div class="flex items-start">
+                <div class="w-16 h-16 bg-orange-400 rounded-2xl flex items-center justify-center flex-shrink-0 mr-6">
+                    <i class="fas fa-running text-2xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center mb-2">
+                        <span class="px-3 py-1 bg-orange-400 text-white text-xs font-bold rounded-full mr-3">HIGH</span>
+                        <span class="text-sm text-orange-200">AQI 142 • 15 min ago</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Reduce Outdoor Exercise</h3>
+                    <p class="text-lg text-orange-100">Sensitive groups: Children and elderly should limit outdoor time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-yellow-500 to-green-500 p-6 rounded-3xl shadow-lg border-l-8 border-yellow-400">
+            <div class="flex items-start">
+                <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center flex-shrink-0 mr-6">
+                    <i class="fas fa-mask text-2xl text-white"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center mb-2">
+                        <span class="px-3 py-1 bg-yellow-400 text-white text-xs font-bold rounded-full mr-3">MEDIUM</span>
+                        <span class="text-sm text-yellow-200">AQI 92 • 30 min ago</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Mask Recommendation</h3>
+                    <p class="text-lg text-yellow-100">Consider wearing surgical mask during extended outdoor exposure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Settings -->
+    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+        <h3 class="text-2xl font-bold mb-6">Alert Preferences</h3>
+        <div class="space-y-4">
+            <label class="flex items-center">
+                <input type="checkbox" class="w-5 h-5 text-blue-600 bg-white/10 border-white/20 rounded focus:ring-blue-500">
+                <span class="ml-4 text-lg">Notify for AQI > 100</span>
+            </label>
+            <label class="flex items-center">
+                <input type="checkbox" class="w-5 h-5 text-blue-600 bg-white/10 border-white/20 rounded focus:ring-blue-500">
+                <span class="ml-4 text-lg">Asthma warnings</span>
+            </label>
+            <button class="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 px-8 py-3 rounded-2xl font-semibold mt-6">
+                Save Settings
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

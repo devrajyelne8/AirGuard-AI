@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Predictions - AirGuard AI{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 mb-8">
+        <h1 class="text-4xl font-black mb-4 flex items-center"><i class="fas fa-crystal-ball mr-4 text-purple-400"></i>AI Air Quality Predictions</h1>
+        <p class="text-xl text-gray-300">24-72 hour forecasts powered by advanced AI models</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+        <!-- 24h Forecast -->
+        <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+            <h3 class="text-2xl font-bold mb-8 flex items-center"><i class="fas fa-clock mr-3 text-blue-400"></i>Next 24 Hours</h3>
+            <canvas id="hourlyChart" height="300"></canvas>
+        </div>
+
+        <!-- 72h Forecast -->
+        <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+            <h3 class="text-2xl font-bold mb-8 flex items-center"><i class="fas fa-calendar mr-3 text-orange-400"></i>Next 72 Hours</h3>
+            <canvas id="dailyChart" height="300"></canvas>
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="col-span-full bg-gradient-to-r from-indigo-900/30 to-purple-900/30 p-8 rounded-3xl border border-indigo-500/30">
+            <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-bolt mr-3 text-yellow-400"></i>Prediction Summary</h3>
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div>
+                    <p class="text-4xl font-black text-yellow-400">142</p>
+                    <p class="text-gray-300">Avg 24h AQI</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-black text-orange-400">167</p>
+                    <p class="text-gray-300">Peak AQI</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-black text-red-400">3.2h</p>
+                    <p class="text-gray-300">Hazardous Hours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12 bg-white/5 p-8 rounded-3xl border border-white/10">
+        <h3 class="text-2xl font-bold mb-6">Trend Analysis</h3>
+        <p class="text-lg text-gray-300 mb-4">Pollution expected to increase 23% tomorrow due to wind patterns and traffic. Plan indoor activities 6-9 PM.</p>
+        <button class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-8 py-3 rounded-xl font-semibold">
+            <i class="fas fa-share mr-2"></i>Share Forecast
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/charts.js') }}"></script>
+<script>
+initPredictionCharts();
+</script>
+{% endblock %}
+

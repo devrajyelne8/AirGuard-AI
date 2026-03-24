@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AirGuard AI{% endblock %}
+
+{% block head %}
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_KEY&callback=initMap"></script>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+    <!-- AQI Card -->
+    <div class="bg-gradient-to-br {{ 'from-green-500 to-green-600' if data.aqi < 50 else 'from-yellow-500 to-yellow-600' if data.aqi < 100 else 'from-orange-500 to-orange-600' if data.aqi < 150 else 'from-red-500 to-red-600' }} p-8 rounded-3xl shadow-2xl backdrop-blur-md border border-white/20">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-white/80 text-sm uppercase tracking-wider font-semibold">AQI</p>
+                <p class="text-4xl font-black mt-2">{{ data.aqi }}</p>
+                <p class="text-white/80 mt-2">{{ data.health }}</p>
+            </div>
+            <div class="w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center">
+                <i class="fas fa-wind text-3xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- PM2.5 -->
+    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-300 text-sm uppercase tracking-wider">PM2.5</p>
+                <p class="text-3xl font-bold text-blue-400">{{ "%.1f"|format(data.pm25) }} μg/m³</p>
+            </div>
+            <i class="fas fa-smog text-4xl text-gray-400"></i>
+        </div>
+    </div>
+
+    <!-- PM10 -->
+    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-300 text-sm uppercase tracking-wider">PM10</p>
+                <p class="text-3xl font-bold text-orange-400">{{ "%.1f"|format(data.pm10) }} μg/m³</p>
+            </div>
+            <i class="fas fa-dust text-4xl text-gray-400"></i>
+        </div>
+    </div>
+
+    <!-- CO -->
+    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 hover:bg-white/20 transition-all">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-300 text-sm uppercase tracking-wider">CO</p>
+                <p class="text-3xl font-bold text-red-400">{{ data.co }} ppm</p>
+            </div>
+            <i class="fas fa-fire text-4xl text-gray-400"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+        <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-chart-line mr-3 text-blue-400"></i>PM2.5 Trend (24h)</h3>
+        <canvas id="pm25Chart" height="200"></canvas>
+    </div>
+    <div class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+        <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-chart-area mr-3 text-green-400"></i>AQI Forecast</h3>
+        <canvas id="aqiChart" height="200"></canvas>
+    </div>
+</div>
+
+<!-- Health Recommendations -->
+<div class="bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-md p-8 rounded-3xl border border-purple-500/30">
+    <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-heartbeat mr-3 text-pink-400"></i>Health Recommendations</h3>
+    <div id="healthTips" class="space-y-4 text-lg">
+        <div class="p-4 bg-white/10 rounded-2xl">Moderate AQI: Sensitive groups should reduce outdoor exercise.</div>
+        <button onclick="getAIAdvice()" class="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 px-8 py-3 rounded-xl font-semibold mt-6 transition-all">
+            <i class="fas fa-robot mr-2"></i>Ask AI Assistant
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const data = {{ data | tojson }};
+initDashboard();
+</script>
+<script src="{{ url_for('static', path='/js/charts.js') }}"></script>
+{% endblock %}
+

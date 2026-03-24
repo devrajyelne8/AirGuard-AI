@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Health Impact Detector - AirGuard AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-gradient-to-r from-pink-900/30 to-red-900/30 backdrop-blur-md p-12 rounded-3xl border border-pink-500/30 mb-12 text-center">
+        <h1 class="text-5xl font-black mb-6 flex items-center justify-center"><i class="fas fa-heartbeat mr-4 text-pink-400"></i>Health Impact Detector</h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Real-time pulse analysis + AI health risk assessment</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="startPulseDetection()" class="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 px-12 py-6 rounded-2xl text-xl font-semibold shadow-2xl hover:shadow-3xl">
+                <i class="fas fa-video mr-2"></i>Start Webcam Detection
+            </button>
+            <button onclick="manualPulseInput()" class="border-2 border-pink-500 hover:border-pink-400 px-12 py-6 rounded-2xl text-xl font-semibold hover:bg-pink-500/10">
+                <i class="fas fa-hand-holding-heart mr-2"></i>Manual Input
+            </button>
+        </div>
+    </div>
+
+    <!-- Detection Area -->
+    <div id="detection-area" class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 mb-8 hidden">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <video id="pulseVideo" width="400" height="300" autoplay muted class="rounded-2xl shadow-2xl block mx-auto"></video>
+                <div id="pulse-canvas" class="w-full h-[200px] bg-gradient-to-r from-pink-400 to-red-400 rounded-2xl mt-4 hidden"></div>
+            </div>
+            <div>
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-green-500/20 to-blue-500/20 p-8 rounded-3xl border border-green-400/30">
+                        <h3 class="text-3xl font-black mb-4 text-green-300">Live Pulse</h3>
+                        <div class="text-6xl font-black" id="pulseRate">-- bpm</div>
+                        <div class="text-xl text-green-200 mt-2" id="pulseStatus">Place finger on camera</div>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl">
+                        <h4 class="font-bold mb-4">Current AQI Context</h4>
+                        <div id="aqi-context" class="space-y-2">
+                            <p>AQI: <span class="font-bold text-2xl">--</span></p>
+                            <p>Risk Level: <span id="health-risk">--</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-section" class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 hidden">
+        <h3 class="text-3xl font-bold mb-8 flex items-center"><i class="fas fa-chart-line mr-3 text-blue-400"></i>Health Impact Assessment</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            <div class="text-center p-8 bg-gradient-to-br from-blue-500/20 rounded-3xl border border-blue-400/30">
+                <div class="text-4xl font-black text-blue-400 mb-2" id="assessment-score">85</div>
+                <p class="text-xl font-semibold text-blue-300">Fitness Score</p>
+            </div>
+            <div class="text-center p-8 bg-gradient-to-br from-orange-500/20 rounded-3xl border border-orange-400/30">
+                <i class="fas fa-exclamation-triangle text-4xl text-orange-400 mb-4"></i>
+                <p class="text-xl font-semibold text-orange-300" id="risk-advice">Moderate strain detected</p>
+            </div>
+            <div class="text-center p-8 bg-gradient-to-br from-purple-500/20 rounded-3xl border border-purple-400/30">
+                <button onclick="getAIHealthAdvice()" class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-xl font-bold w-full">
+                    <i class="fas fa-robot mr-2"></i>AI Analysis
+                </button>
+            </div>
+        </div>
+        <div id="ai-health-response" class="mt-8 p-8 bg-gradient-to-r from-indigo-900/50 to-purple-900/50 rounded-3xl border border-indigo-500/30 hidden">
+            <h4 class="text-2xl font-bold mb-4 flex items-center"><i class="fas fa-brain mr-3 text-purple-400"></i>AI Health Recommendation</h4>
+            <div class="prose text-gray-300 leading-relaxed" id="ai-advice-text"></div>
+        </div>
+    </div>
+
+    <!-- Manual Input Modal -->
+    <div id="manual-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl font-bold mb-6 text-center">Enter Pulse Manually</h3>
+            <input type="number" id="manual-pulse" placeholder="Pulse (bpm)" class="w-full bg-white/20 border border-white/30 rounded-2xl px-6 py-4 text-2xl text-white text-center mb-6 focus:outline-none focus:border-pink-400">
+            <div class="flex gap-4">
+                <button onclick="processManualPulse()" class="flex-1 bg-gradient-to-r from-pink-500 to-red-500 px-6 py-4 rounded-xl font-bold">Analyze</button>
+                <button onclick="closeManualModal()" class="flex-1 border border-white/30 px-6 py-4 rounded-xl font-bold hover:bg-white/10">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/health.js') }}"></script>
+{% endblock %}
+

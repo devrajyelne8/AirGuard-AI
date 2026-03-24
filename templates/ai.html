@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}AI Health Assistant - AirGuard AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-gradient-to-r from-purple-900/30 to-indigo-900/30 backdrop-blur-md p-12 rounded-3xl border border-purple-500/30 mb-12">
+        <h1 class="text-5xl font-black mb-6 flex items-center justify-center"><i class="fas fa-robot mr-4 text-purple-400"></i>AI Health Assistant</h1>
+        <p class="text-xl text-gray-300 text-center mb-8 max-w-2xl mx-auto">Powered by Google Gemini - Get personalized air quality advice</p>
+        <div class="flex gap-4">
+            <input type="text" id="geminiApiKey" placeholder="Enter Gemini API Key" class="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 text-lg">
+            <button onclick="setupGemini()" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-12 py-4 rounded-2xl font-bold text-lg transition-all shadow-2xl hover:shadow-3xl">Connect AI</button>
+        </div>
+    </div>
+
+    <div id="chat-container" class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 h-[600px] flex flex-col">
+        <div id="chat-messages" class="flex-1 overflow-y-auto space-y-4 mb-4 p-4">
+            <div class="bg-blue-500/20 border border-blue-400/30 p-6 rounded-2xl text-center">
+                <i class="fas fa-brain text-3xl text-blue-400 mb-4 block"></i>
+                Hello! Ask me about air quality, health tips, or predictions. Example: "Is it safe for asthma?"
+            </div>
+        </div>
+        <div class="flex gap-3 p-1 bg-white/5 rounded-2xl border border-white/20">
+            <input type="text" id="message-input" placeholder="Type your message..." class="flex-1 bg-transparent outline-none text-white placeholder-gray-400 py-4 px-6 text-lg">
+            <button onclick="sendMessage()" class="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 px-8 py-4 rounded-xl font-semibold transition-all whitespace-nowrap">
+                <i class="fas fa-paper-plane mr-2"></i>Send
+            </button>
+        </div>
+    </div>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+            <h3 class="text-xl font-bold mb-4">Quick Questions</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="quickQuestion('Is it safe to go outside right now?')" class="p-4 bg-white/10 hover:bg-white/20 rounded-xl transition-all text-left">Safe outside?</button>
+                <button onclick="quickQuestion('What should asthmatics do?')" class="p-4 bg-white/10 hover:bg-white/20 rounded-xl transition-all text-left">Asthma advice</button>
+                <button onclick="quickQuestion('Tomorrow pollution prediction')" class="p-4 bg-white/10 hover:bg-white/20 rounded-xl transition-all text-left">Tomorrow forecast</button>
+                <button onclick="quickQuestion('Best mask for this AQI')" class="p-4 bg-white/10 hover:bg-white/20 rounded-xl transition-all text-left">Mask recommendation</button>
+            </div>
+        </div>
+        <div class="bg-gradient-to-br from-green-900/30 to-blue-900/30 p-6 rounded-2xl border border-green-400/30">
+            <h3 class="text-xl font-bold mb-4 text-green-300">Current Context</h3>
+            <div id="context-info">
+                <p>AQI: <span class="font-bold text-2xl text-green-400">--</span></p>
+                <p>Health Risk: <span id="risk-level" class="font-bold">--</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/ai.js') }}"></script>
+{% endblock %}
+
